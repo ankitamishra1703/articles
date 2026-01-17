@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="joke-container">
+
+    <!-- Card 1 -->
+    <div class="joke-card">
+        <h3>Youth and Age</h3>
+        <p class="author">– Georg Bernard Shaw </p>
+
+        <button onclick="toggleJoke(this)">Read</button>
+
+        <div class="joke-text">
+            <p>
+                Youth is a wonderful thing.
+                What a crime to waste it on children.
+            </p>
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="joke-card">
+        <h3>Education Wisdom</h3>
+        <p class="author">– Mark Twain</p>
+
+        <button onclick="toggleJoke(this)">Read</button>
+
+        <div class="joke-text">
+            <p>
+                I have never let my schooling interfere with my education.
+                          
+            </p>
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="joke-card">
+        <h3>Common Sense</h3>
+        <p class="author">– Anonymous</p>
+
+        <button onclick="toggleJoke(this)">Read</button>
+        <div class="joke-text">
+            <p>
+              
+                Common sense is like deodorant.
+                The people who need it most never use it.
+                
+            </p>
+        </div>
+    </div>
+
+</div>
+<script>
+    function toggleJoke(button) {
+        const currentCard = button.closest('.joke-card');
+
+        // close all other cards
+        document.querySelectorAll('.joke-card').forEach(card => {
+            if (card !== currentCard) {
+                card.classList.remove('active');
+                card.querySelector('button').innerText = 'Read';
+            }
+        });
+
+        // toggle current card
+        currentCard.classList.toggle('active');
+
+        // change button text
+        button.innerText = currentCard.classList.contains('active')
+            ? 'Close'
+            : 'Read';
+    }
+</script>
+{% endblock %}

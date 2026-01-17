@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="rhyme-container">
+
+    <!-- Card 1 -->
+    <div class="rhyme-card">
+        <h3>Twinkle, Twinkle, Little Star</h3>
+        <p class="author">– Jane Taylor</p>
+
+        <button onclick="toggleRhyme(this)">Read</button>
+
+        <div class="rhyme-text">
+            Twinkle, twinkle, little star,<br>
+            How I wonder what you are!<br>
+            Up above the world so high,<br>
+            Like a diamond in the sky.
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="rhyme-card">
+        <h3>Baa, Baa, Black Sheep</h3>
+        <p class="author">– Traditional</p>
+
+        <button onclick="toggleRhyme(this)">Read</button>
+
+        <div class="rhyme-text">
+            Baa, baa, black sheep,<br>
+            Have you any wool?<br>
+            Yes sir, yes sir,<br>
+            Three bags full.
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="rhyme-card">
+        <h3>Humpty Dumpty</h3>
+        <p class="author">– Traditional</p>
+
+        <button onclick="toggleRhyme(this)">Read</button>
+
+        <div class="rhyme-text">
+            Humpty Dumpty sat on a wall,<br>
+            Humpty Dumpty had a great fall;<br>
+            All the king’s horses and all the king’s men<br>
+            Couldn’t put Humpty together again.
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleRhyme(button) {
+        const currentCard = button.closest('.rhyme-card');
+
+        // close other cards
+        document.querySelectorAll('.rhyme-card').forEach(card => {
+            if (card !== currentCard) {
+                card.classList.remove('active');
+                card.querySelector('button').innerText = 'Read';
+            }
+        });
+
+        // toggle current card
+        currentCard.classList.toggle('active');
+
+        // change button text
+        button.innerText = currentCard.classList.contains('active')
+            ? 'Close'
+            : 'Read';
+    }
+</script>
+
+{% endblock %}

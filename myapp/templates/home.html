@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="poem-container">
+
+    <!-- Card 1 -->
+    <div class="poem-card">
+        <h3>The Road Not Taken</h3>
+        <p class="author">– Robert Frost</p>
+
+        <button onclick="togglePoem(this)">Read</button>
+
+        <div class="poem-text">
+            <p>
+                Two roads diverged in a yellow wood,<br>
+                And sorry I could not travel both<br>
+                And be one traveler, long I stood<br>
+                And looked down one as far as I could<br>
+                To where it bent in the undergrowth;<br>
+
+            <br>Then took the other, as just as fair,<br>
+                And having perhaps the better claim,<br>
+                Because it was grassy and wanted wear;<br>
+                Though as for that the passing there<br>
+                Had worn them really about the same,<br>
+
+            <br>And both that morning equally lay<br>
+                In leaves no step had trodden black.<br>
+                Oh, I kept the first for another day!<br>
+                Yet knowing how way leads on to way,<br>
+                I doubted if I should ever come back.<br>
+
+            <br>I shall be telling this with a sigh<br>
+                Somewhere ages and ages hence:<br>
+                Two roads diverged in a wood, and I—<br>
+                I took the one less traveled by,<br>
+                And that has made all the difference.<br>
+            </p>
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="poem-card">
+        <h3>Nothing Gold Can Stay</h3>
+        <p class="author">– Robert Frost</p>
+
+        <button onclick="togglePoem(this)">Read</button>
+
+        <div class="poem-text">
+            <p>
+                Nature’s first green is gold,<br>
+                Her hardest hue to hold.<br>
+                Her early leaf’s a flower;<br>
+                But only so an hour.<br>
+                Then leaf subsides to leaf.<br>
+                So Eden sank to grief,<br>
+                So dawn goes down to day.<br>
+                Nothing gold can stay.<br>
+            </p>
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="poem-card">
+        <h3>The Seven Ages</h3>
+        <p class="author">– William Shakespeare</p>
+
+        <button onclick="togglePoem(this)">Read</button>
+
+        <div class="poem-text">
+            <p>
+                All the world’s a stage,<br>
+                And all the men and women merely players;<br>
+                They have their exits and their entrances;<br>
+                And one man in his time plays many parts,<br>
+                His acts being seven ages. At first the infant,<br>
+                Mewling and puking in the nurse’s arms.<br>
+                Then the whining school-boy, with his satchel<br>
+                And shining morning face, creeping like snail<br>
+                Unwillingly to school. And then the lover,<br>
+                Sighing like furnace, with a woeful ballad<br>
+                Made to his mistress’ eyebrow. Then a soldier,<br>
+                Full of strange oaths and bearded like the pard,<br>
+                Jealous in honour, sudden and quick in quarrel,<br>
+                Seeking the bubble reputation<br>
+                Even in the cannon’s mouth. And then the justice,<br>
+                In fair round belly with good capon lin’d,<br>
+                With eyes severe and beard of formal cut,<br>
+                Full of wise saws and modern instances;<br>
+                And so he plays his part. The sixth age shifts<br>
+                Into the lean and slipper’d pantaloon,<br>
+                With spectacles on nose and pouch on side;<br>
+                His youthful hose, well sav’d, a world too wide<br>
+                For his shrunk shank; and his big manly voice,<br>
+                Turning again toward childish treble, pipes<br>
+                And whistles in his sound. Last scene of all,<br>
+                That ends this strange eventful history,<br>
+                Is second childishness and mere oblivion,<br>
+                Sans teeth, sans eyes, sans taste, sans everything.<br>
+            </p>
+        </div>
+    </div>
+
+</div>
+<script>
+    function togglePoem(button) {
+        const currentCard = button.closest('.poem-card');
+
+        // close all other cards
+        document.querySelectorAll('.poem-card').forEach(card => {
+            if (card !== currentCard) {
+                card.classList.remove('active');
+                card.querySelector('button').innerText = 'Read';
+            }
+        });
+
+        // toggle current card
+        currentCard.classList.toggle('active');
+
+        // change button text
+        button.innerText = currentCard.classList.contains('active')
+            ? 'Close'
+            : 'Read';
+    }
+</script>
+
+
+{% endblock %}

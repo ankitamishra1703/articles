@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="song-container">
+
+    <!-- Card 1 -->
+    <div class="song-card">
+        <h3>Tum Hi Ho</h3>
+        <p class="author">– Arijit Singh</p>
+
+        <button onclick="toggleSong(this)">Read</button>
+
+        <div class="song-text">
+            Tum hi ho,<br>
+            Ab tum hi ho,<br>
+            Zindagi ab tum hi ho,<br>
+            Chain bhi, mera dard bhi.
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="song-card">
+        <h3>Kal Ho Naa Ho</h3>
+        <p class="author">– Sonu Nigam</p>
+
+        <button onclick="toggleSong(this)">Read</button>
+
+        <div class="song-text">
+            Har ghadi badal rahi hai roop zindagi,<br>
+            Kal ho naa ho,<br>
+            Har pal yahan,<br>
+            Jee bhar jiyo.
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="song-card">
+        <h3>Yeh Shaam Mastani</h3>
+        <p class="author">– Kishore Kumar</p>
+
+        <button onclick="toggleSong(this)">Read</button>
+
+        <div class="song-text">
+            Yeh shaam mastani,<br>
+            Madhosh kiye jaaye,<br>
+            Mujhe dor koi kheenche,<br>
+            Teri aur liye jaaye.
+        </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="song-card">
+        <h3>Chaiyya Chaiyya</h3>
+        <p class="author">– Sukhwinder Singh</p>
+
+        <button onclick="toggleSong(this)">Read</button>
+
+        <div class="song-text">
+            Chaiyya chaiyya,<br>
+            Chaiyya chaiyya,<br>
+            Chal chaiyya chaiyya chaiyya,<br>
+            Ishq ishq ishq.
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleSong(button) {
+        const currentCard = button.closest('.song-card');
+
+        // close other cards
+        document.querySelectorAll('.song-card').forEach(card => {
+            if (card !== currentCard) {
+                card.classList.remove('active');
+                card.querySelector('button').innerText = 'Read';
+            }
+        });
+
+        // toggle current card
+        currentCard.classList.toggle('active');
+
+        // change button text
+        button.innerText = currentCard.classList.contains('active')
+            ? 'Close'
+            : 'Read';
+    }
+</script>
+
+{% endblock %}

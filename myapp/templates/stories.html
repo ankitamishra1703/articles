@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="story-container">
+
+    <!-- Card 1 -->
+    <div class="story-card">
+        <h3>The Thirsty Crow</h3>
+        <p class="author">– Traditional Fable</p>
+
+        <button onclick="toggleStory(this)">Read</button>
+
+        <div class="story-text">
+            A thirsty crow once found a pot with very little water in it.
+            The crow tried hard but could not reach the water.
+            Then it had an idea. It dropped small stones into the pot.
+            Slowly, the water level rose and the crow drank the water happily.
+            <br><br>
+            <strong>Moral:</strong> Where there is a will, there is a way.
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="story-card">
+        <h3>The Hare and the Tortoise</h3>
+        <p class="author">– Aesop</p>
+
+        <button onclick="toggleStory(this)">Read</button>
+
+        <div class="story-text">
+            A proud hare always made fun of a slow-moving tortoise.
+            One day, the tortoise challenged the hare to a race.
+            The hare ran fast and took a nap midway.
+            The tortoise kept moving and won the race.
+            <br><br>
+            <strong>Moral:</strong> Slow and steady wins the race.
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="story-card">
+        <h3>The Lion and the Mouse</h3>
+        <p class="author">– Aesop</p>
+
+        <button onclick="toggleStory(this)">Read</button>
+
+        <div class="story-text">
+            A lion was sleeping when a mouse ran over him.
+            The lion caught the mouse but let it go.
+            Later, the lion was trapped in a net.
+            The mouse came and gnawed the net, saving the lion.
+            <br><br>
+            <strong>Moral:</strong> Kindness is never wasted.
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleStory(button) {
+        const currentCard = button.closest('.story-card');
+
+        // close other cards
+        document.querySelectorAll('.story-card').forEach(card => {
+            if (card !== currentCard) {
+                card.classList.remove('active');
+                card.querySelector('button').innerText = 'Read';
+            }
+        });
+
+        // toggle current card
+        currentCard.classList.toggle('active');
+
+        // change button text
+        button.innerText = currentCard.classList.contains('active')
+            ? 'Close'
+            : 'Read';
+    }
+</script>
+
+{% endblock %}
